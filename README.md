@@ -68,10 +68,9 @@ Par ailleurs, sur les adénomes $< 10\text{ mm}$ (`fig2_divergence_adenomes_vill
 
 ## Discussion
 
-La comparaison de ces cinq référentiels illustre deux orientations complémentaires : l’approche nord-américaine (**USMSTF**), plus attentive à certains sous-critères comme le contingent villeux et les délais intermédiaires, et les approches européennes (**ESGE**, **SFED**, **SSG**, **BSG**), qui privilégient la simplification des strates à faible risque et la sobriété des contrôles endoscopiques.
-
-Traduire ces textes en code exécutable permet d’expliciter les conventions d’implémentation (par exemple le codage des intervalles, la valeur numérique attribuée aux stratégies *« pas de surveillance »* ou *« consultation à 5 ans »*, et le traitement des cas relevant d’un avis génétique) et de rendre chaque hypothèse vérifiable.
-
+La comparaison de ces cinq référentiels soiuligne : 
+- l’approche nord-américaine (**USMSTF**), plus attentive à certains sous-critères comme le contingent villeux et les délais intermédiaires
+- les approches européennes (**ESGE**, **SFED**, **SSG**, **BSG**), qui privilégient la simplification des strates à faible risque et la sobriété des contrôles endoscopiques.
 ---
 
 ## Limites
