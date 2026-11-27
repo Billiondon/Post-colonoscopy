@@ -1,6 +1,6 @@
 # Divergences entre recommandations de surveillance post-polypectomie colique
 
-Le cancer colorectal est l’un des cancers les plus courants dans le monde(,93 million de nouveaux cas et 904 000 décès par an). Son évolution épidémiologique se caractérise par : une baisse ou stabilisation chez les plus de 50 ans, contrastant avec une augmentation marquée de l’incidence chez les adultes de moins de 50 ans. Ce contraste s’explique notamment par le rôle du dépistage et de la polypectomie.
+Le cancer colorectal est l’un des cancers les plus courants dans le monde, selon l'OMS. Dans la population générale, il connait une baisse ou stabilisation chez les plus de 50 ans, contrastant avec une augmentation marquée de son incidence chez les moins de 50 ans. Ce contraste s’explique notamment par le rôle du dépistage et de la polypectomie.
 
 Généralement, ce cancer se développe à partir d’une lésion précancéreuse bénigne selon une séquence de cancérisation que la coloscopie avec résection interrompt. Néanmoins, même après polypectomie, le patient conserve un risque accru de récidive locale ou de lésions métachrones. La surveillance post-polypectomie est donc centrale en pratique clinique et se heurte à son propre succès : la saturation des plateaux d’endoscopie fait de la définition de l’intervalle optimal un enjeu majeur de santé publique et d’allocation des ressources.
 
