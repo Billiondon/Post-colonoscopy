@@ -1,0 +1,7 @@
+sous_ensemble,n_profils,accord_inclusion_pct,accord_milieux_pct (ancien codage),ecart_max_moyen_ans
+Tous les profils,15850,84.9,67.3,0.36
+Polypes < 10 mm,3170,79.2,78.2,0.79
+Polypes >= 10 mm,12680,86.4,64.6,0.25
+Non fragmentes,9510,83.8,83.5,0.47
+Non fragmentes et <= 10 adenomes,8262,96.5,96.1,0.24
+> 10 adenomes,2080,0.0,0.0,1.7

@@ -1,0 +1,7 @@
+petit,fragmente,plus_de_10_adenomes,n_profils,accord_pct,ecart_max_moyen_ans
+False,False,False,5508,99.2,0.06
+False,False,True,832,0.0,2.0
+False,True,False,5508,99.6,0.03
+False,True,True,832,0.0,1.25
+True,False,False,2754,91.1,0.6
+True,False,True,416,0.0,2.0
