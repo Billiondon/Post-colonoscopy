@@ -60,4 +60,28 @@ D’après `desaccord_petits_polypes.csv`, les taux de désaccord sur ce sous-en
 - **Adénome villeux / tubulo-villeux :** **9,2 %** de désaccord ($n = 1\,352$), lié à la prise en compte explicite du contingent villeux dans l’USMSTF contrairement aux approches européennes.
 - **Polype hyperplasique :** **8,9 %** de désaccord ($n = 1\,378$).
 - **Polype(s) festonné(s) (SSP) :** **7,7 %** de désaccord ($n = 2\,544$).
-- **TSA :**
+- **TSA :**- **TSA :** **1,1 %** de désaccord ($n = 1\,456$).
+
+Par ailleurs, sur les adénomes $< 10\text{ mm}$ (`fig2_divergence_adenomes_villeux.png`), l’écart maximal moyen augmente avec le nombre d’adénomes et est systématiquement plus élevé en présence d’un contingent villeux ou tubulo-villeux pour 1 à 4 adénomes[cite: 1, 4].
+
+---
+
+## Discussion
+
+La comparaison de ces cinq référentiels illustre deux orientations complémentaires : l’approche nord-américaine (**USMSTF**), plus attentive à certains sous-critères comme le contingent villeux et les délais intermédiaires, et les approches européennes (**ESGE**, **SFED**, **SSG**, **BSG**), qui privilégient la simplification des strates à faible risque et la sobriété des contrôles endoscopiques.
+
+Traduire ces textes en code exécutable permet d’expliciter les conventions d’implémentation (par exemple le codage des intervalles, la valeur numérique attribuée aux stratégies *« pas de surveillance »* ou *« consultation à 5 ans »*, et le traitement des cas relevant d’un avis génétique) et de rendre chaque hypothèse vérifiable.
+
+---
+
+## Limites
+
+- **Pondération uniforme des profils :** chaque combinaison générée a un poids égal dans la simulation, ce qui ne reflète pas la fréquence réelle des différents profils en population générale ou en endoscopie.
+- **Hypothèses cliniques de base :** le modèle s’applique à des situations théoriques supposant une coloscopie initiale complète avec préparation adéquate, sans prise en compte de l’ensemble des antécédents familiaux, syndromes génétiques connus ou comorbidités individuelles.
+- **Sensibilité au paramétrage :** les mesures d’accord et d’écart dépendent de la règle de comparaison d’intervalles (`concordant` / `gap`) et des conventions de codage retenues pour les recommandations non chiffrées.
+
+---
+
+## Conclusion
+
+L’approche *« guidelines-as-code »* offre un cadre transparent et reproductible pour comparer les recommandations de surveillance post-polypectomie de l’USMSTF, de l’ESGE, de la SFED, de la BSG et de la SSG sur 15 850 profils simulés. Si l’accord reste élevé sur les lésions de $\ge 10\text{ mm}$ hors polypose majeure, des divergences persistent sur les lésions de petite taille et les profils multiples, soulignant l’intérêt d’outils d’audit objectifs pour éclairer la pratique et l’organisation des soins.
