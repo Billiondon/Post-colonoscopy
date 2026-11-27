@@ -1,6 +1,6 @@
 # Divergences entre recommandations de surveillance post-polypectomie colique
 
-Le cancer colorectal est l’un des cancers les plus courants dans le monde, avec environ 1,93 million de nouveaux cas et 904 000 décès par an. Son évolution épidémiologique se caractérise par un contraste selon l’âge : une baisse ou stabilisation chez les plus de 50 ans, contrastant avec une augmentation marquée de l’incidence chez les adultes de moins de 50 ans. Ce contraste s’explique notamment par le rôle du dépistage et de la polypectomie.
+Le cancer colorectal est l’un des cancers les plus courants dans le monde(,93 million de nouveaux cas et 904 000 décès par an). Son évolution épidémiologique se caractérise par : une baisse ou stabilisation chez les plus de 50 ans, contrastant avec une augmentation marquée de l’incidence chez les adultes de moins de 50 ans. Ce contraste s’explique notamment par le rôle du dépistage et de la polypectomie.
 
 Généralement, ce cancer se développe à partir d’une lésion précancéreuse bénigne selon une séquence de cancérisation que la coloscopie avec résection interrompt. Néanmoins, même après polypectomie, le patient conserve un risque accru de récidive locale ou de lésions métachrones. La surveillance post-polypectomie est donc centrale en pratique clinique et se heurte à son propre succès : la saturation des plateaux d’endoscopie fait de la définition de l’intervalle optimal un enjeu majeur de santé publique et d’allocation des ressources.
 
@@ -8,14 +8,14 @@ Pour encadrer ces pratiques, plusieurs sociétés savantes ont publié ou actual
 
 Trois limites persistent toutefois :
 - L’absence d’outils reproductibles permettant d’auditer l’adéquation des règles aux situations cliniques sans mobiliser de données patients réelles.
-- Le manque de quantification systématique des taux d’accord et d’écart d’intervalles entre référentiels, nécessaire pour évaluer l’ampleur réelle des divergences et l’impact potentiel d’une harmonisation sur l’activité d’endoscopie.
+- Le manque de quantification des taux d’accord et d’écart d’intervalles entre référentiels.
 - Le peu de comparaisons intégrant à la fois les sociétés internationales et les recommandations nationales européennes récentes (telles que la SFED 2021 et la SSG 2022).
 
 ---
 
 ## Projet
 
-Ce projet adopte une approche *« guidelines-as-code »* : traduire les recommandations officielles en fonctions Python déterministes, les soumettre à un test combinatoire exhaustif sur des profils cliniques simulés (sans aucune donnée patient réelle), puis publier le code, les tests et les analyses de manière transparente et reproductible.
+Ce projet adopte une approche *« guidelines-as-code »* : traduire les recommandations officielles en fonctions Python, les soumettre à un test combinatoire  sur des profils cliniques simulés, puis publier le code, les tests et les analyses de manière transparente et reproductible.
 
 Il vise à comparer cinq référentiels — **USMSTF (2020)**, **ESGE (2020)**, **SFED (2021)**, **BSG (2020)** et **SSG (2022)** — sur 15 850 profils virtuels afin d’identifier les principaux facteurs de divergence et de fournir un moteur d’évaluation open-source.
 
@@ -23,7 +23,7 @@ Il vise à comparer cinq référentiels — **USMSTF (2020)**, **ESGE (2020)**, 
 
 ## Méthodes
 
-L’implémentation repose sur Python (`dataclasses`, `itertools`, `pandas`, `numpy`, `matplotlib` et `pytest`) et s’articule en cinq étapes :
+L’implémentation repose sur Python (`dataclasses`, `itertools`, `pandas`, `numpy`, `matplotlib` et `pytest`) et suit cinq étapes :
 
 1. **Formalisation des 5 recommandations (`src/guidelines.py`)**  
    Traduction des critères cliniques en règles conditionnelles renvoyant un intervalle de surveillance (`years_min`, `years_mid`, `years_max`), un libellé et un indicateur `genetic_only` lorsque la recommandation oriente vers un avis génétique sans intervalle chiffré (cas `n_adenomas > 10` pour la BSG et la SSG)[cite: 6].
@@ -35,7 +35,7 @@ L’implémentation repose sur Python (`dataclasses`, `itertools`, `pandas`, `nu
    Vérification des règles d’inclusion d’intervalles (`concordant`) et d’écart minimal (`gap`)[cite: 2], accompagnée de tests unitaires automatisés (`pytest`) sur les cas limites et d’une confrontation aux implémentations de référence (notamment les travaux open-source du CRCHUM).
 
 4. **Génération combinatoire des profils (`src/simulate.py`)**  
-   Construction systématique des combinaisons de paramètres via `itertools.product` et filtrage des configurations incohérentes, aboutissant à **15 850 profils** enregistrés dans `results/simulation_all_profiles.csv`.
+   Construction systématique des combinaisons de paramètres via `itertools.product` et filtrage des configurations incohérentes, aboutissant à 15 850 profils enregistrés dans `results/simulation_all_profiles.csv`.
 
 5. **Analyse quantitative et visualisation (`src/analyze.py`)**  
    Calcul des matrices de concordance deux à deux, de la répartition des délais par société savante, des analyses de sensibilité et des écarts par strate, avec export des tableaux CSV et des figures (`fig1_matrice_accord_2a2.png`, `fig2_divergence_adenomes_villeux.png`, `fig3_repartition_delais.png`) dans `results/`[cite: 1].
