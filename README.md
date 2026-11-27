@@ -75,9 +75,9 @@ La comparaison de ces cinq référentiels soiuligne :
 
 ## Limites
 
-- **Pondération uniforme des profils :** chaque combinaison générée a un poids égal dans la simulation, ce qui ne reflète pas la fréquence réelle des différents profils en population générale ou en endoscopie.
-- **Hypothèses cliniques de base :** le modèle s’applique à des situations théoriques supposant une coloscopie initiale complète avec préparation adéquate, sans prise en compte de l’ensemble des antécédents familiaux, syndromes génétiques connus ou comorbidités individuelles.
-- **Sensibilité au paramétrage :** les mesures d’accord et d’écart dépendent de la règle de comparaison d’intervalles (`concordant` / `gap`) et des conventions de codage retenues pour les recommandations non chiffrées.
+- **Pondération uniforme des profils :** alorsq que la fréquence réelle des différents profils en population générale ou en endoscopie est inégale.
+- **Hypothèses cliniques de base :** Pas de prise en compte de l’ensemble des antécédents familiaux, syndromes génétiques connus ou comorbidités individuelles.
+- **Sensibilité au paramétrage :** les mesures d’accord et d’écart dépendent de la règle de comparaison d’intervalles et des conventions de codage retenues pour les recommandations non chiffrées.
 
 ---
 
