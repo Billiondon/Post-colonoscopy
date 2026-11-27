@@ -1,6 +1,63 @@
-# Surveillance post-polypectomie : comparaison de 5 recommandations
-Comparaison algorithmique (USMSTF 2020, ESGE 2020, SFED 2021, BSG 2020, SSG 2022) sur 15 850 profils cliniques simules.
-* Lancer les tests : `python -m pytest tests -v`
-* Lancer la simulation : `python -m src.simulate`
-* Generer les graphiques : `python -m src.analyze`
-* Valider avec le code CRCHUM (USMSTF et ESGE) : `python -m src.validate_crchum` (instructions en tete de `src/validate_crchum.py`)
+# Divergences entre recommandations de surveillance post-polypectomie colique
+
+Le cancer colorectal est l’un des cancers les plus courants dans le monde, avec environ 1,93 million de nouveaux cas et 904 000 décès par an. Son évolution épidémiologique se caractérise par un contraste selon l’âge : une baisse ou stabilisation chez les plus de 50 ans, contrastant avec une augmentation marquée de l’incidence chez les adultes de moins de 50 ans. Ce contraste s’explique notamment par le rôle du dépistage et de la polypectomie.
+
+Généralement, ce cancer se développe à partir d’une lésion précancéreuse bénigne selon une séquence de cancérisation que la coloscopie avec résection interrompt. Néanmoins, même après polypectomie, le patient conserve un risque accru de récidive locale ou de lésions métachrones. La surveillance post-polypectomie est donc centrale en pratique clinique et se heurte à son propre succès : la saturation des plateaux d’endoscopie fait de la définition de l’intervalle optimal un enjeu majeur de santé publique et d’allocation des ressources.
+
+Pour encadrer ces pratiques, plusieurs sociétés savantes ont publié ou actualisé leurs référentiels : l’**USMSTF** (2020) en Amérique du Nord, l’**ESGE** (2020) en Europe, la **BSG** (2020) au Royaume-Uni, la **SFED** (2021) en France et la **SSG** (2022) en Suisse. Des revues narratives de la littérature (notamment Mangira et al., *UEG Journal* 2021 ; Baek et al., *Intestinal Research* 2023) ont déjà souligné des discordances notables entre ces textes, en particulier pour les lésions à risque faible ou intermédiaire.
+
+Trois limites persistent toutefois :
+- L’absence d’outils reproductibles permettant d’auditer l’adéquation des règles aux situations cliniques sans mobiliser de données patients réelles.
+- Le manque de quantification systématique des taux d’accord et d’écart d’intervalles entre référentiels, nécessaire pour évaluer l’ampleur réelle des divergences et l’impact potentiel d’une harmonisation sur l’activité d’endoscopie.
+- Le peu de comparaisons intégrant à la fois les sociétés internationales et les recommandations nationales européennes récentes (telles que la SFED 2021 et la SSG 2022).
+
+---
+
+## Projet
+
+Ce projet adopte une approche *« guidelines-as-code »* : traduire les recommandations officielles en fonctions Python déterministes, les soumettre à un test combinatoire exhaustif sur des profils cliniques simulés (sans aucune donnée patient réelle), puis publier le code, les tests et les analyses de manière transparente et reproductible.
+
+Il vise à comparer cinq référentiels — **USMSTF (2020)**, **ESGE (2020)**, **SFED (2021)**, **BSG (2020)** et **SSG (2022)** — sur 15 850 profils virtuels afin d’identifier les principaux facteurs de divergence et de fournir un moteur d’évaluation open-source.
+
+---
+
+## Méthodes
+
+L’implémentation repose sur Python (`dataclasses`, `itertools`, `pandas`, `numpy`, `matplotlib` et `pytest`) et s’articule en cinq étapes :
+
+1. **Formalisation des 5 recommandations (`src/guidelines.py`)**  
+   Traduction des critères cliniques en règles conditionnelles renvoyant un intervalle de surveillance (`years_min`, `years_mid`, `years_max`), un libellé et un indicateur `genetic_only` lorsque la recommandation oriente vers un avis génétique sans intervalle chiffré (cas `n_adenomas > 10` pour la BSG et la SSG)[cite: 6].
+
+2. **Modélisation du profil lésionnel (`PolypProfile`)**  
+   Représentation de chaque situation clinique via une *dataclass* regroupant les effectifs par type lésionnel (`n_adenomas`, `n_ssp`, `n_hp`, `n_tsa`), la taille maximale (`max_size_mm`), la présence d’un contingent villeux (`has_villous`), d’une dysplasie de haut grade (`has_hgd`), d’une dysplasie sur SSP (`has_ssp_dysplasia`) et le caractère fragmenté de la résection (`piecemeal`)[cite: 6].
+
+3. **Contrôle qualité et tests (`tests/test_guidelines.py` et `src/concordance.py`)**  
+   Vérification des règles d’inclusion d’intervalles (`concordant`) et d’écart minimal (`gap`)[cite: 2], accompagnée de tests unitaires automatisés (`pytest`) sur les cas limites et d’une confrontation aux implémentations de référence (notamment les travaux open-source du CRCHUM).
+
+4. **Génération combinatoire des profils (`src/simulate.py`)**  
+   Construction systématique des combinaisons de paramètres via `itertools.product` et filtrage des configurations incohérentes, aboutissant à **15 850 profils** enregistrés dans `results/simulation_all_profiles.csv`.
+
+5. **Analyse quantitative et visualisation (`src/analyze.py`)**  
+   Calcul des matrices de concordance deux à deux, de la répartition des délais par société savante, des analyses de sensibilité et des écarts par strate, avec export des tableaux CSV et des figures (`fig1_matrice_accord_2a2.png`, `fig2_divergence_adenomes_villeux.png`, `fig3_repartition_delais.png`) dans `results/`[cite: 1].
+
+---
+
+## Résultats
+
+### 1. Concordance deux à deux et répartition des délais
+Sur les $13\,770$ profils comparables sur les cinq référentiels (hors profils à plus de 10 adénomes signalés comme avis génétique sans intervalle pour la BSG et la SSG), les taux de concordance par inclusion d’intervalles deux à deux restent élevés (entre **98,0 %** et **100,0 %** selon les paires, avec une proximité marquée entre ESGE, SSG et SFED)[cite: 1, 3, 6]. La distribution des délais montre également une forte concentration autour de **3 ans** pour l’ensemble des sociétés, tandis que l’USMSTF mobilise davantage les délais courts ($\le 6\text{ mois}$ et $1\text{ an}$)[cite: 1, 5].
+
+### 2. Accord global selon la taille et la fragmentation
+L’analyse par strate (`accord_par_strate.csv`) met en évidence un contraste net selon la taille des lésions et la présence de plus de 10 adénomes :
+- **Polypes de taille maximale $\ge 10\text{ mm}$ (`petit = False`) :** l’accord total atteint **99,2 %** pour les profils non fragmentés avec $\le 10$ adénomes ($n = 5\,508$, écart moyen de $0,06\text{ an}$) et **99,6 %** pour les profils fragmentés avec $\le 10$ adénomes ($n = 5\,508$, écart moyen de $0,03\text{ an}$), reflétant un consensus large sur la surveillance à 3 ans des lésions avancées ou de grande taille en l’absence de polypose majeure.
+- **Polypes $< 10\text{ mm}$ (`petit = True`, $\le 10$ adénomes) :** l’accord total est de **91,1 %** ($n = 2\,754$), avec un écart maximal moyen de **0,60 an**.
+- **Profils avec $> 10$ adénomes :** l’accord strict tombe à **0,0 %** dans les strates concernées, en raison du traitement spécifique de la polypose adénomateuse / du conseil génétique selon les référentiels.
+
+### 3. Principaux facteurs de désaccord sur les petits polypes ($< 10\text{ mm}$, $\le 10$ adénomes)
+D’après `desaccord_petits_polypes.csv`, les taux de désaccord sur ce sous-ensemble varient selon les caractéristiques présentes :
+- **3–4 adénomes :** **13,5 %** de désaccord ($n = 832$).
+- **1–2 adénomes :** **11,5 %** de désaccord ($n = 832$).
+- **Adénome villeux / tubulo-villeux :** **9,2 %** de désaccord ($n = 1\,352$), lié à la prise en compte explicite du contingent villeux dans l’USMSTF contrairement aux approches européennes.
+- **Polype hyperplasique :** **8,9 %** de désaccord ($n = 1\,378$).
+- **Polype(s) festonné(s) (SSP) :** **7,7 %** de désaccord ($n = 2\,544$).
+- **TSA :**
