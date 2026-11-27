@@ -60,7 +60,7 @@ D’après `desaccord_petits_polypes.csv`, les taux de désaccord sur ce sous-en
 - **Adénome villeux / tubulo-villeux :** **9,2 %** de désaccord ($n = 1\,352$), lié à la prise en compte explicite du contingent villeux dans l’USMSTF contrairement aux approches européennes.
 - **Polype hyperplasique :** **8,9 %** de désaccord ($n = 1\,378$).
 - **Polype(s) festonné(s) (SSP) :** **7,7 %** de désaccord ($n = 2\,544$).
-- **TSA :**- **TSA :** **1,1 %** de désaccord ($n = 1\,456$).
+- **TSA :**1,1 %** de désaccord ($n = 1\,456$).
 
 Par ailleurs, sur les adénomes $< 10\text{ mm}$ (`fig2_divergence_adenomes_villeux.png`), l’écart maximal moyen augmente avec le nombre d’adénomes et est systématiquement plus élevé en présence d’un contingent villeux ou tubulo-villeux pour 1 à 4 adénomes[cite: 1, 4].
 
