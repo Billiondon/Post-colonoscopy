@@ -75,7 +75,7 @@ La comparaison de ces cinq référentiels soiuligne :
 
 ## Limites
 
-- **Pondération uniforme des profils :** alorsq que la fréquence réelle des différents profils en population générale ou en endoscopie est inégale.
+- **Pondération uniforme  :** alors que la fréquence réelle des différents profils en population générale ou en endoscopie est inégale.
 - **Hypothèses cliniques de base :** Pas de prise en compte de l’ensemble des antécédents familiaux, syndromes génétiques connus ou comorbidités individuelles.
 - **Sensibilité au paramétrage :** les mesures d’accord et d’écart dépendent de la règle de comparaison d’intervalles et des conventions de codage retenues pour les recommandations non chiffrées.
 
@@ -83,4 +83,4 @@ La comparaison de ces cinq référentiels soiuligne :
 
 ## Conclusion
 
-L’approche *« guidelines-as-code »* offre un cadre transparent et reproductible pour comparer les recommandations de surveillance post-polypectomie de l’USMSTF, de l’ESGE, de la SFED, de la BSG et de la SSG sur 15 850 profils simulés. Si l’accord reste élevé sur les lésions de $\ge 10\text{ mm}$ hors polypose majeure, des divergences persistent sur les lésions de petite taille et les profils multiples, soulignant l’intérêt d’outils d’audit objectifs pour éclairer la pratique et l’organisation des soins.
+L’approche *« guidelines-as-code »* offre un cadre transparent et reproductible pour comparer les recommandations de surveillance post-polypectomie. Si l’accord reste élevé sur les lésions de $\ge 10\text{ mm}$ hors polypose majeure, des divergences persistent sur les lésions de petite taille et de profils multiples.
