@@ -17,7 +17,7 @@ Trois limites persistent toutefois :
 
 Ce projet adopte une approche *« guidelines-as-code »* : traduire les recommandations officielles en fonctions Python, les soumettre à un test combinatoire  sur des profils cliniques simulés, puis publier le code, les tests et les analyses de manière transparente et reproductible.
 
-Il vise à comparer cinq référentiels — **USMSTF (2020)**, **ESGE (2020)**, **SFED (2021)**, **BSG (2020)** et **SSG (2022)** — sur 15 850 profils virtuels afin d’identifier les principaux facteurs de divergence et de fournir un moteur d’évaluation open-source.
+Il vise à comparer cinq référentiels( **USMSTF (2020)**, **ESGE (2020)**, **SFED (2021)**, **BSG (2020)** et **SSG (2022)**) sur 15 850 profils virtuels afin d’identifier les principaux facteurs de divergence et de fournir un moteur d’évaluation open-source.
 
 ---
 
