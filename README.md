@@ -26,26 +26,26 @@ Il vise à comparer cinq référentiels( **USMSTF (2020)**, **ESGE (2020)**, **S
 L’implémentation repose sur Python (`dataclasses`, `itertools`, `pandas`, `numpy`, `matplotlib` et `pytest`) et suit cinq étapes :
 
 1. **Formalisation des 5 recommandations (`src/guidelines.py`)**  
-   Traduction des critères cliniques en règles conditionnelles renvoyant un intervalle de surveillance (`years_min`, `years_mid`, `years_max`), un libellé et un indicateur `genetic_only` lorsque la recommandation oriente vers un avis génétique sans intervalle chiffré (cas `n_adenomas > 10` pour la BSG et la SSG)[cite: 6].
+   Traduction des critères cliniques en règles conditionnelles renvoyant un intervalle de surveillance (`years_min`, `years_mid`, `years_max`), un libellé et un indicateur `genetic_only` lorsque la recommandation oriente vers un avis génétique sans intervalle chiffré (cas `n_adenomas > 10` pour la BSG et la SSG).
 
 2. **Modélisation du profil lésionnel (`PolypProfile`)**  
-   Représentation de chaque situation clinique via une *dataclass* regroupant les effectifs par type lésionnel (`n_adenomas`, `n_ssp`, `n_hp`, `n_tsa`), la taille maximale (`max_size_mm`), la présence d’un contingent villeux (`has_villous`), d’une dysplasie de haut grade (`has_hgd`), d’une dysplasie sur SSP (`has_ssp_dysplasia`) et le caractère fragmenté de la résection (`piecemeal`)[cite: 6].
+   Représentation de chaque situation clinique via une *dataclass* regroupant les effectifs par type lésionnel (`n_adenomas`, `n_ssp`, `n_hp`, `n_tsa`), la taille maximale (`max_size_mm`), la présence d’un contingent villeux (`has_villous`), d’une dysplasie de haut grade (`has_hgd`), d’une dysplasie sur SSP (`has_ssp_dysplasia`) et le caractère fragmenté de la résection (`piecemeal`).
+   
+4. **Contrôle qualité et tests (`tests/test_guidelines.py` et `src/concordance.py`)**  
+   Vérification des règles d’inclusion d’intervalles (`concordant`) et d’écart minimal (`gap`), accompagnée de tests unitaires automatisés (`pytest`) sur les cas limites et d’une confrontation aux implémentations de référence (notamment les travaux open-source du CRCHUM).
 
-3. **Contrôle qualité et tests (`tests/test_guidelines.py` et `src/concordance.py`)**  
-   Vérification des règles d’inclusion d’intervalles (`concordant`) et d’écart minimal (`gap`)[cite: 2], accompagnée de tests unitaires automatisés (`pytest`) sur les cas limites et d’une confrontation aux implémentations de référence (notamment les travaux open-source du CRCHUM).
-
-4. **Génération combinatoire des profils (`src/simulate.py`)**  
+5. **Génération combinatoire des profils (`src/simulate.py`)**  
    Construction systématique des combinaisons de paramètres via `itertools.product` et filtrage des configurations incohérentes, aboutissant à 15 850 profils enregistrés dans `results/simulation_all_profiles.csv`.
 
-5. **Analyse quantitative et visualisation (`src/analyze.py`)**  
-   Calcul des matrices de concordance deux à deux, de la répartition des délais par société savante, des analyses de sensibilité et des écarts par strate, avec export des tableaux CSV et des figures (`fig1_matrice_accord_2a2.png`, `fig2_divergence_adenomes_villeux.png`, `fig3_repartition_delais.png`) dans `results/`[cite: 1].
+6. **Analyse quantitative et visualisation (`src/analyze.py`)**  
+   Calcul des matrices de concordance deux à deux, de la répartition des délais par société savante, des analyses de sensibilité et des écarts par strate, avec export des tableaux CSV et des figures (`fig1_matrice_accord_2a2.png`, `fig2_divergence_adenomes_villeux.png`, `fig3_repartition_delais.png`) dans `results/`.
 
 ---
 
 ## Résultats
 
 ### 1. Concordance deux à deux et répartition des délais
-Sur les $13\,770$ profils comparables sur les cinq référentiels (hors profils à plus de 10 adénomes signalés comme avis génétique sans intervalle pour la BSG et la SSG), les taux de concordance par inclusion d’intervalles deux à deux restent élevés (entre **98,0 %** et **100,0 %** selon les paires, avec une proximité marquée entre ESGE, SSG et SFED)[cite: 1, 3, 6]. La distribution des délais montre également une forte concentration autour de **3 ans** pour l’ensemble des sociétés, tandis que l’USMSTF mobilise davantage les délais courts ($\le 6\text{ mois}$ et $1\text{ an}$)[cite: 1, 5].
+Sur les $13\,770$ profils comparables sur les cinq référentiels (hors profils à plus de 10 adénomes signalés comme avis génétique sans intervalle pour la BSG et la SSG), les taux de concordance par inclusion d’intervalles deux à deux restent élevés (entre **98,0 %** et **100,0 %** selon les paires, avec une proximité marquée entre ESGE, SSG et SFED). La distribution des délais montre également une forte concentration autour de **3 ans** pour l’ensemble des sociétés, tandis que l’USMSTF mobilise davantage les délais courts ($\le 6\text{ mois}$ et $1\text{ an}$).
 
 ### 2. Accord global selon la taille et la fragmentation
 L’analyse par strate (`accord_par_strate.csv`) met en évidence un contraste net selon la taille des lésions et la présence de plus de 10 adénomes :
@@ -62,7 +62,7 @@ D’après `desaccord_petits_polypes.csv`, les taux de désaccord sur ce sous-en
 - **Polype(s) festonné(s) (SSP) :** **7,7 %** de désaccord ($n = 2\,544$).
 - **TSA :**1,1 %** de désaccord ($n = 1\,456$).
 
-Par ailleurs, sur les adénomes $< 10\text{ mm}$ (`fig2_divergence_adenomes_villeux.png`), l’écart maximal moyen augmente avec le nombre d’adénomes et est systématiquement plus élevé en présence d’un contingent villeux ou tubulo-villeux pour 1 à 4 adénomes[cite: 1, 4].
+Par ailleurs, sur les adénomes $< 10\text{ mm}$ (`fig2_divergence_adenomes_villeux.png`), l’écart maximal moyen augmente avec le nombre d’adénomes et est systématiquement plus élevé en présence d’un contingent villeux ou tubulo-villeux pour 1 à 4 adénomes.
 
 ---
 
